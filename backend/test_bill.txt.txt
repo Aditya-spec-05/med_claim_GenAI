@@ -1,0 +1,5 @@
+City Hospital, Mumbai
+Patient: Aditya
+Room Rent (2 Days): ₹14,000
+Pharmacy: ₹2,000
+Total: ₹16,000

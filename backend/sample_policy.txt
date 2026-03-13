@@ -1,0 +1,7 @@
+POLICY HOLDER: ADITYA
+POLICY NAME: STAR HEALTH PREMIER
+RULES:
+1. Room Rent: Capped at ₹5,000 per day for normal rooms.
+2. ICU Charges: Covered up to ₹10,000 per day.
+3. Disease Coverage: Dengue and Malaria are covered after 24 hours of hospitalization.
+4. Co-payment: The policy holder must pay 10% of the total bill as co-payment.

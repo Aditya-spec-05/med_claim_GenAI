@@ -1,0 +1,42 @@
+import os
+from crewai import Agent, Task, Crew, LLM
+from crewai_tools import SerperDevTool
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# We use Gemini for the explorer as it excels at web-reasoning tasks
+gemini_llm = LLM(
+    model="gemini/gemini-1.5-flash", 
+    api_key=os.getenv("GOOGLE_API_KEY")
+)
+
+class GlobalPolicySearch:
+    def __init__(self):
+        # Requires SERPER_API_KEY in .env
+        self.search_tool = SerperDevTool()
+
+    def run_search(self, category: str):
+        # 1. The Researcher Agent
+        researcher = Agent(
+            role='Insurance Market Researcher',
+            goal=f'Find and compare the top 3 {category} insurance plans in India for 2026',
+            backstory='You are a senior analyst specializing in identifying the best health insurance coverage.',
+            tools=[self.search_tool],
+            llm=gemini_llm,
+            verbose=True
+        )
+
+        # 2. The Research Task
+        task = Task(
+            description=(
+                f"Search for '{category}' insurance policies. "
+                "Extract the following for each: Plan Name, Provider, Monthly Premium, and Key Benefit."
+            ),
+            expected_output="A list of 3 structured policy recommendations.",
+            agent=researcher
+        )
+
+        # 3. Assemble and Kickoff
+        crew = Crew(agents=[researcher], tasks=[task])
+        return crew.kickoff()

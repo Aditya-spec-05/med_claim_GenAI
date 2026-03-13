@@ -1,0 +1,17 @@
+{
+  "name": "MedClaim AI Assistant",
+  "short_name": "MedClaim AI",
+  "description": "Smart Insurance & Market Research Agent",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#00a3c4",
+  "icons": [
+    {
+      "src": "/Medical Care Logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
